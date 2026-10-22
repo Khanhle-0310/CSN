@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Quản lý ao nuôi – Sổ Ao</title>
+
+  <!-- Phông chữ Be Vietnam Pro (nếu không tải được thì dùng phông có sẵn của máy) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<!-- data-page: cho script.js biết đây là trang nào. data-root: đường dẫn về thư mục gốc. -->
+<body data-page="pond" data-root="../">
+
+  <!-- Thanh trên cùng: logo, menu (máy tính) và nút ☰ (điện thoại) -->
+  <header>
+    <div class="wrap hb">
+      <button class="brand" data-go="home">🦐 Sổ Ao</button>
+      <nav class="links" id="hl" aria-label="Menu chính"></nav>
+      <button class="burger" data-act="menu" aria-label="Mở menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Menu trượt bên phải (điện thoại) -->
+  <div class="dr" id="dr">
+    <nav class="dp" id="dl" aria-label="Menu"></nav>
+  </div>
+
+  <!-- Nội dung trang: script.js vẽ vào đây -->
+  <main id="app"></main>
+
+  <footer>© 2026 Sổ Ao · Đề tài thiết kế website hỗ trợ hộ nuôi thủy sản quy mô nhỏ ở Đồng bằng sông Cửu Long</footer>
+
+  <!-- Thanh menu dưới (điện thoại) -->
+  <nav class="bb" id="bb" aria-label="Menu nhanh"></nav>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

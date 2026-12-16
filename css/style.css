@@ -197,7 +197,7 @@ header {
   background: var(--card);
   border-top: 1px solid var(--line);
   display: grid;
-  grid-template-columns: repeat(5,1fr);
+  grid-template-columns: repeat(6,1fr);
   padding-bottom: env(safe-area-inset-bottom,0px);
 }
 
@@ -332,7 +332,7 @@ summary:focus-visible {
 }
 
 .grid.st {
-  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+  grid-template-columns: repeat(auto-fit,minmax(min(160px,45%),1fr));
 }
 
 .card {
@@ -604,4 +604,532 @@ footer {
   main {
     padding-bottom: 20px;
   }
+}
+
+/* ===== 10. ĐĂNG NHẬP, ĐĂNG KÝ, THÊM AO ĐẦU TIÊN ===== */
+/* Chưa đăng nhập hoặc chưa có ao: ẩn menu, chỉ hiện khung đăng nhập hoặc khung thêm ao */
+body.locked .links,
+body.locked .burger,
+body.locked .bb {
+  display: none;
+}
+
+body.locked main {
+  padding-bottom: 20px;
+}
+
+.auth {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.auth .big {
+  margin-top: 18px;
+}
+
+/* Hai nút chuyển Đăng nhập / Đăng ký */
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 4px;
+}
+
+.tabs button {
+  border: 0;
+  background: none;
+  min-height: 46px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--mute);
+}
+
+.tabs button.on {
+  background: var(--card);
+  color: var(--pri);
+  box-shadow: var(--sh);
+}
+
+.btn.full {
+  width: 100%;
+}
+
+/* Nút trông như đường link */
+.lnkb {
+  background: none;
+  border: 0;
+  padding: 4px;
+  color: var(--pri);
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Các bước bắt đầu */
+.steps {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.steps span {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--mute);
+}
+
+.steps span.on {
+  background: var(--okb);
+  color: var(--ok);
+  border-color: transparent;
+}
+
+.steps span.cur {
+  background: var(--pri);
+  color: var(--onp);
+  border-color: transparent;
+}
+
+/* Tên tài khoản ở đầu menu trượt */
+.who {
+  padding: 6px 12px 14px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ===== 11. NÚT ĐỔI SÁNG / TỐI ===== */
+.themeb {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  width: 46px;
+  height: 46px;
+  font-size: 20px;
+  cursor: pointer;
+  flex: none;
+}
+
+/* ===== 12. BỐ CỤC CÁC TRANG (tiêu đề, khung, lưới, nhãn) ===== */
+[hidden] {
+  display: none !important;
+}
+
+.phead {
+  margin: 22px 0 8px;
+}
+
+.phead h1 {
+  font-size: clamp(24px,5.5vw,30px);
+  line-height: 1.2;
+  margin: 0;
+}
+
+.phead p {
+  margin: 6px 0 0;
+  color: var(--mute);
+  max-width: 680px;
+}
+
+.small {
+  font-size: 14px;
+}
+
+.r {
+  text-align: right;
+}
+
+/* Banner trang chủ gọn hơn khi đã đăng nhập */
+.hero.sm {
+  padding: 26px 0 62px;
+}
+
+.hero.sm h1 {
+  font-size: clamp(28px,6.5vw,42px);
+  margin: 12px 0 6px;
+}
+
+.hero.sm p {
+  font-size: 17px;
+}
+
+/* Đầu khung: tiêu đề bên trái, nút hoặc chú thích bên phải */
+.card-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.card-h h2 {
+  margin: 0;
+}
+
+.card.now {
+  border: 2px solid var(--pri);
+}
+
+.card.editing {
+  outline: 3px solid var(--sun);
+}
+
+/* Nút bấm */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: filter .15s, transform .1s;
+}
+
+.btn:hover {
+  filter: brightness(1.07);
+}
+
+.btn:active {
+  transform: scale(.98);
+}
+
+.btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  filter: none;
+}
+
+.btn.danger {
+  border-color: var(--bad);
+  color: var(--bad);
+  background: var(--badb);
+}
+
+.row2 .btn {
+  margin-top: 10px;
+}
+
+.hero .row2 .btn {
+  margin-top: 0;
+}
+
+/* Dải nút chọn (ao, loại, khoảng thời gian), cuộn ngang trên điện thoại */
+.seg {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+  margin: 10px 0 2px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.seg::-webkit-scrollbar {
+  display: none;
+}
+
+.seg .chip {
+  flex: none;
+  white-space: nowrap;
+}
+
+.chip {
+  min-height: 42px;
+  color: var(--ink);
+}
+
+.chip.sm {
+  min-height: 36px;
+  padding: 5px 14px;
+  font-size: 14px;
+}
+
+.chip:hover {
+  border-color: var(--pri);
+}
+
+/* Form 2 cột (ngày + giờ, ao + ngày...) */
+.form2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 12px;
+}
+
+.form2 > label {
+  min-width: 0;
+}
+
+/* Dòng gợi ý (lần ghi trước, khoảng tham khảo) */
+.hint {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Ô số đo gần nhất */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(150px,1fr));
+  gap: 10px;
+}
+
+.metric {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.metric .k {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mute);
+}
+
+.metric .v {
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.metric .w {
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.metric .tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  margin-top: 4px;
+}
+
+/* Lịch sử nhật ký theo ngày */
+.day {
+  margin-top: 12px;
+}
+
+.day-h {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.day .li:first-of-type {
+  border-top: 0;
+}
+
+.li.new {
+  background: var(--okb);
+  border-radius: 12px;
+  padding-left: 10px;
+  padding-right: 6px;
+}
+
+/* Khung biểu đồ */
+.chart-closed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.chart-closed .btn {
+  margin-top: 0;
+}
+
+.chart-box {
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* Khung trống */
+.empty {
+  text-align: center;
+  color: var(--mute);
+  padding: 18px 12px;
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+  margin: 8px 0;
+}
+
+/* Thẻ ao */
+.mini {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 14px;
+  color: var(--mute);
+  margin: 10px 0 0;
+}
+
+/* Ô chức năng trang chủ */
+.tile .mute {
+  font-size: 14px;
+  display: block;
+}
+
+.tile span[aria-hidden] {
+  font-size: 32px;
+}
+
+/* Bảng thông số trong Cẩm nang */
+.kv {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.kv th,
+.kv td {
+  text-align: left;
+  padding: 9px 4px;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.kv th {
+  font-weight: 600;
+  color: var(--mute);
+  width: 42%;
+}
+
+.kv tr:first-child th,
+.kv tr:first-child td {
+  border-top: 0;
+}
+
+ul.list,
+ol.list {
+  margin: 8px 0 4px;
+  padding-left: 22px;
+}
+
+.list li {
+  margin: 5px 0;
+}
+
+/* Lịch việc trong ngày */
+.tl {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.tl:first-of-type {
+  border-top: 0;
+}
+
+.tl .time {
+  color: var(--pri);
+  font-size: 15px;
+}
+
+/* Khung thu gọn (cài đặt nguồn giá, nguồn cảnh báo) */
+details.card.more {
+  padding: 4px 18px;
+}
+
+details.card.more > summary {
+  font-weight: 700;
+  min-height: 52px;
+}
+
+details.card.more[open] {
+  padding-bottom: 18px;
+}
+
+.alertc {
+  border-left: 5px solid var(--bad);
+}
+
+/* Hiệu ứng chỉ chạy khi đổi trang, không chạy khi lưu xong vẽ lại */
+.pg.same {
+  animation: none !important;
+}
+
+@media (max-width: 420px) {
+  .tl {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .kv th {
+    width: 46%;
+  }
+}
+
+/* ===== 13. NÚT LIÊN HỆ (chân trang, menu ☰) ===== */
+.flinks,
+.dsec {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.flinks b,
+.dsec b {
+  width: 100%;
+  color: var(--ink);
+}
+
+.dsec {
+  justify-content: flex-start;
+  margin: 10px 0;
+  padding: 14px 12px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.flinks .btn,
+.dsec .btn {
+  margin-top: 0;
+  text-decoration: none;
+}
+
+a.btn {
+  text-decoration: none;
+}
+
+/* ===== 14. GHI NHANH, VỤ NUÔI ===== */
+/* Chữ nhỏ dưới ô ghi nhanh: lần đo trước, khoảng tham khảo */
+.qh {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--mute);
+}
+
+.past {
+  margin-top: 12px;
+}
+
+.tabs + .chips {
+  margin-top: 14px;
 }

@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// Mỗi người chỉ đọc và ghi được dữ liệu của chính mình.
+// Dán toàn bộ file này vào Firebase Console > Firestore Database > Rules rồi bấm Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

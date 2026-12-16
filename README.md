@@ -2,7 +2,7 @@
 
 Đồ án cơ sở ngành: thiết kế website giúp hộ nuôi thủy sản quy mô nhỏ tra cứu kỹ thuật, ghi nhật ký, theo dõi chi phí, giá và cảnh báo dịch bệnh. Ưu tiên điện thoại (mobile-first).
 
-> Tác giả: _(điền họ tên, mã số sinh viên, giảng viên hướng dẫn)_
+> Tác giả: _(Lê Gia Khánh, 110124093, Thạch Kọng Saoane)_
 
 ## Cấu trúc thư mục
 

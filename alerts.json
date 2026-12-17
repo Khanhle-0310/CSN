@@ -1,5 +1,13 @@
 {
   "source": "Tên đơn vị cập nhật (chi cục, cán bộ thú y, khuyến nông...)",
-  "updated": "2026-10-06T08:00:00+07:00",
-  "items": []
+  "updated": "2026-12-17T08:00:00+07:00",
+  "items": [
+    {
+      "kind": "Tham khảo: mặn tăng mùa khô",
+      "lv": "Thông tin",
+      "where": "Vùng ven biển ĐBSCL",
+      "note": "Nội dung tham khảo, không phải cảnh báo chính thức. Từ tháng 12 đến tháng 4 độ mặn kênh rạch thường tăng nhanh. Nên đo mặn trước khi lấy nước, chủ động trữ nước ngọt và theo dõi bản tin mặn của địa phương.",
+      "date": "2026-12-17"
+    }
+  ]
 }

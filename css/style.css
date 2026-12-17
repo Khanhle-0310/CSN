@@ -1080,42 +1080,7 @@ details.card.more[open] {
   }
 }
 
-/* ===== 13. NÚT LIÊN HỆ (chân trang, menu ☰) ===== */
-.flinks,
-.dsec {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 12px;
-}
-
-.flinks b,
-.dsec b {
-  width: 100%;
-  color: var(--ink);
-}
-
-.dsec {
-  justify-content: flex-start;
-  margin: 10px 0;
-  padding: 14px 12px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.flinks .btn,
-.dsec .btn {
-  margin-top: 0;
-  text-decoration: none;
-}
-
-a.btn {
-  text-decoration: none;
-}
-
-/* ===== 14. GHI NHANH, VỤ NUÔI ===== */
+/* ===== 13. GHI NHANH, VỤ NUÔI ===== */
 /* Chữ nhỏ dưới ô ghi nhanh: lần đo trước, khoảng tham khảo */
 .qh {
   display: block;

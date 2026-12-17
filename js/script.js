@@ -38,25 +38,6 @@ const FIREBASE_VERSION = '12.9.0';
 
 const firebaseReady = () => !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
 
-// Thông tin liên hệ của nhóm: điền email, số điện thoại, Zalo vào đây (để trống thì ẩn).
-//   phone: số điện thoại hỗ trợ của nhóm; zalo: số Zalo; email: địa chỉ email;
-//   vet: số cán bộ thú y hoặc khuyến nông xã để bà con gọi báo dịch (trang Cảnh báo).
-// Các nút Gọi, Zalo, Email hiện ở chân trang và trong menu ☰.
-const CONTACT = { email: '', phone: '', zalo: '', vet: '', place: 'Đồng bằng sông Cửu Long' };
-
-// Các nút liên hệ: [đường dẫn, chữ trên nút]. Chỉ có nút nào đã điền thông tin.
-const contactLinks = () => {
-    const digits = s => String(s).replace(/\D/g, '');
-    return [
-        CONTACT.phone && ['tel:' + digits(CONTACT.phone), '📞 Gọi ' + CONTACT.phone],
-        CONTACT.zalo && ['https://zalo.me/' + digits(CONTACT.zalo), '💬 Nhắn Zalo'],
-        CONTACT.email && ['mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('Hỏi đáp Sổ Ao'), '✉️ Gửi email']
-    ].filter(Boolean);
-};
-
-// Nút liên hệ dạng HTML.
-const contactButtons = cls => contactLinks().map(([href, label]) => `<a class="${cls}" href="${escapeHtml(href)}"${href.startsWith('https') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escapeHtml(label)}</a>`).join('');
-
 // Rút gọn document.querySelector.
 const $ = s => document.querySelector(s);
 
@@ -1809,7 +1790,6 @@ const guideQuick = () => `<div class="card">
 // ----- CẢNH BÁO DỊCH BỆNH -----
 function renderAlert() {
     const alerts = getAlerts();
-    const digits = String(CONTACT.vet).replace(/\D/g, '');
     const feedStatus = alertFeed.demo ? '<span class="tag bad">Dữ liệu minh họa</span> Không phải cảnh báo thật.' : alertFeed.st == 'ok' ? `<span class="tag">Đã kết nối</span> Nguồn khai báo: ${escapeHtml(alertFeed.src || 'chưa ghi')} · cập nhật ${escapeHtml(alertFeed.upd || 'chưa rõ')}. ${alertFeed.items.length ? 'Có ' + alertFeed.items.length + ' cảnh báo.' : 'Hiện không có cảnh báo nào.'}` : alertFeed.st == 'cache' ? `<span class="tag warn">Đang dùng bản đã lưu</span> Không tải được nguồn mới. Nguồn khai báo: ${escapeHtml(alertFeed.src || 'chưa ghi')} · cập nhật ${escapeHtml(alertFeed.upd || 'chưa rõ')}.` : `<span class="tag warn">Chưa kết nối</span> Chưa tìm thấy file ${escapeHtml(ALERT_FILE)}.`;
     return `<div class="wrap pgx">${pageHead('🚨', 'Cảnh báo dịch bệnh', 'Tin cảnh báo từ cơ quan, cách nhận biết bệnh thường gặp và cách báo dịch.')}
  <div class="card">
@@ -1823,10 +1803,10 @@ function renderAlert() {
  <div class="card alertc">
       <h2>📞 Ao nghi bị bệnh? Báo ngay</h2>
       <ol class="list">
-      <li>Gọi cán bộ thú y hoặc khuyến nông xã${digits ? '' : ' (số điện thoại có ở Ủy ban xã hoặc trạm khuyến nông)'}.</li>
+      <li>Gọi cán bộ thú y hoặc khuyến nông xã (số điện thoại có ở Ủy ban xã hoặc trạm khuyến nông).</li>
       <li>Không xả nước ao bệnh ra kênh chung; không dùng chung dụng cụ với ao khác.</li>
       <li>Ghi "Bất thường" vào Nhật ký: dấu hiệu, giờ phát hiện, số con chết. Cán bộ sẽ cần thông tin này.</li></ol>
-      <div class="row2">${digits ? `<a class="btn" href="tel:${digits}">📞 Gọi cán bộ thú y</a><a class="btn alt" href="https://zalo.me/${digits}" target="_blank" rel="noopener noreferrer">💬 Nhắn Zalo</a>` : ''}<button class="btn ${digits ? 'alt' : ''}" data-act="logSick">⚠️ Ghi bất thường vào Nhật ký</button></div></div>
+      <div class="row2"><button class="btn" data-act="logSick">⚠️ Ghi bất thường vào Nhật ký</button></div></div>
  <details class="card more"><summary>⚙️ Nguồn cảnh báo và nơi hỏi tin chính thức</summary>
       <p style="margin:8px 0">${feedStatus}</p><button class="btn alt sm" data-act="feedA">Làm mới</button> <button class="btn alt sm" data-act="demoA">${alertFeed.demo ? 'Tắt minh họa' : 'Xem thử với dữ liệu minh họa'}</button>
  <div class="note">App chỉ hiện nội dung file do đơn vị quản lý cập nhật và không tự xác minh được. Người quản lý file chịu trách nhiệm về độ chính xác. Khi có dịch, hãy báo cán bộ thú y hoặc chi cục địa phương.</div>
@@ -2526,7 +2506,7 @@ function renderPage() {
     $('#app').dataset.page = currentPage;
     scrollTo(0, y);
     $('#hl').innerHTML = PAGES.map(x => menuButton(x, 'top')).join('') + `<button data-act="logout" title="Đăng xuất" aria-label="Đăng xuất (${escapeHtml(user.name)})">🚪</button>`;
-    $('#dl').innerHTML = `<div class="who">👤 <b>${escapeHtml(user.name)}</b><br><span class="mute">${escapeHtml(user.email)}</span></div>` + PAGES.map(x => menuButton(x)).join('') + (contactLinks().length ? `<div class="dsec"><b>📞 Liên hệ hỗ trợ</b>${contactButtons('btn alt sm')}</div>` : '') + '<button data-act="logout"><span aria-hidden="true">🚪</span> Đăng xuất</button>';
+    $('#dl').innerHTML = `<div class="who">👤 <b>${escapeHtml(user.name)}</b><br><span class="mute">${escapeHtml(user.email)}</span></div>` + PAGES.map(x => menuButton(x)).join('') + '<button data-act="logout"><span aria-hidden="true">🚪</span> Đăng xuất</button>';
     $('#bb').innerHTML = PAGES.filter(x => BOTTOM_MENU.includes(x[0])).map(x => menuButton(x, 'bottom')).join('') + '<button data-act="menu" aria-label="Mở menu đầy đủ"><span aria-hidden="true">☰</span>Thêm</button>';
     document.title = (currentPage == 'home' ? 'Sổ Ao – Đồng hành cùng hộ nuôi thủy sản ĐBSCL' : page[2] + ' – Sổ Ao');
     if ($('#logForm'))
@@ -2541,13 +2521,6 @@ try {
 }
 
 catch (e) { }
-
-// Chân trang: thêm các nút liên hệ (nếu đã điền CONTACT) phía trên dòng bản quyền.
-(() => {
-    const f = $('footer');
-    if (f && contactLinks().length)
-        f.insertAdjacentHTML('afterbegin', `<div class="flinks"><b>Liên hệ hỗ trợ</b>${contactButtons('btn alt sm')}</div>`);
-})();
 
 renderPage();
 

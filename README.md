@@ -82,9 +82,8 @@ Lưu ý: một số dòng HTML trong các hàm `renderXxx()` còn dài vì HTML 
 | Quản lý chi phí | `html/chi-phi.html` | Chi, thu, lãi lỗ, giá thành mỗi ký; lọc theo ao, theo vụ đang nuôi hoặc mọi vụ; chi theo hạng mục |
 | Giá thị trường | `html/gia.html` | Giá tôm, cá, thức ăn; xu hướng; mức báo giá; nguồn tự động |
 | Cẩm nang kỹ thuật | `index.html#guide` | Theo loài (thông số, giai đoạn nuôi, cho ăn, rủi ro, nguồn), việc hằng ngày, lịch theo mùa ở ĐBSCL, xử lý nhanh tình huống, ghi chú riêng |
-| Cảnh báo dịch bệnh | `index.html#alert` | Cảnh báo từ file của cán bộ, cách nhận biết bệnh, nút gọi hoặc nhắn Zalo cán bộ thú y, ghi bất thường vào Nhật ký |
+| Cảnh báo dịch bệnh | `index.html#alert` | Cảnh báo từ file của cán bộ, cách nhận biết bệnh, ghi bất thường vào Nhật ký |
 | Đồng bộ dữ liệu | nút ☁️ trên đầu trang | Tự gửi và tải dữ liệu giữa các máy; bấm để đồng bộ ngay hoặc xem lỗi |
-| Liên hệ hỗ trợ | chân trang và menu ☰ | Nút Gọi, Zalo, Email (hiện khi đã điền `CONTACT`) |
 
 ## Cách chạy
 
@@ -131,7 +130,6 @@ Người quản lý (cán bộ khuyến nông, hợp tác xã, chi cục) sửa 
 - **Giá không phải thời gian thực.** Độ mới phụ thuộc vào người cập nhật `prices.json`.
 - **Cảnh báo dịch bệnh** chỉ hiện nội dung file `alerts.json` do người quản lý khai báo. App không tự xác minh nguồn và chưa nối trực tiếp với cơ quan thú y hay thủy sản.
 - **Cẩm nang kỹ thuật** là thông tin tham khảo từ tài liệu nghiên cứu và quy định, mỗi vùng có điều kiện khác nhau. Không thay tư vấn của kỹ thuật viên, không đưa liều thuốc hay hóa chất.
-- Thông tin liên hệ chưa điền nên chưa hiện nút Gọi, Zalo, Email. Điền số điện thoại, Zalo, email của nhóm và số cán bộ thú y (`vet`) vào đối tượng `CONTACT` ở đầu `js/script.js`.
 
 ## Hướng phát triển
 

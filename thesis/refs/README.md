@@ -1,0 +1,25 @@
+# Tài liệu tham khảo
+
+Số thứ tự giống danh mục trong báo cáo. Thư mục chỉ ghi đường dẫn tới nguồn gốc, không chép lại tài liệu của tác giả khác.
+
+1. Bộ Nông nghiệp và Phát triển nông thôn, QCVN 02-19:2014/BNNPTNT – Quy chuẩn kỹ thuật quốc gia về cơ sở nuôi tôm nước lợ – Điều kiện bảo đảm vệ sinh thú y, bảo vệ môi trường và an toàn thực phẩm, 2014.
+2. Châu Tài Tảo, Trịnh Hùng Chiêu, Nguyễn Thành Đỉnh, Huỳnh Hồng Hiến, Mai Xuân Hương, “Ảnh hưởng của mật độ lên tăng trưởng và tỷ lệ sống của nuôi tôm thẻ chân trắng theo công nghệ biofloc”, Tạp chí Khoa học Công nghệ Nông nghiệp Việt Nam, số 12(109), 2019, tr. 193–198. [Trực tuyến]. Địa chỉ: <https://tapchi.vaas.vn/sites/tapchi.vaas.vn/files/tapchi/2021-05/tapchi12-2012-34.pdf> [Truy cập: 19/12/2026].
+3. Đào Phú Quốc, Lê Thị Trang, Trần Phương Anh, Đinh Đức Anh, Lê Tân Cương, Phạm Quốc Khánh, Đồng Thị Minh Hậu, Nguyễn Thành Trung, “Khảo sát thực trạng môi trường nuôi tôm thâm canh quy mô nhỏ ở khu vực Thành phố Hồ Chí Minh và đề xuất giải pháp cải thiện”, Tạp chí Phát triển Khoa học và Công nghệ – Khoa học Trái đất và Môi trường, tập 5, số SI1, 2022, tr. SI156–SI166. [Trực tuyến]. Địa chỉ: <https://stdjsee.scienceandtechnology.com.vn/index.php/stdjsee/article/download/570/978> [Truy cập: 19/12/2026].
+4. GitHub, “GitHub Pages documentation”. [Trực tuyến]. Địa chỉ: <https://docs.github.com/en/pages> [Truy cập: 19/12/2026].
+5. Google, “Authenticate with Firebase using Password-Based Accounts using JavaScript”, Firebase Documentation. [Trực tuyến]. Địa chỉ: <https://firebase.google.com/docs/auth/web/password-auth> [Truy cập: 19/12/2026].
+6. Google, “Cloud Firestore Data model”, Firebase Documentation. [Trực tuyến]. Địa chỉ: <https://firebase.google.com/docs/firestore/data-model> [Truy cập: 19/12/2026].
+7. Google, “Get started with Cloud Firestore Security Rules”, Firebase Documentation. [Trực tuyến]. Địa chỉ: <https://firebase.google.com/docs/firestore/security/get-started> [Truy cập: 19/12/2026].
+8. ISO, ISO 9241-210:2019 – Ergonomics of human-system interaction – Part 210: Human-centred design for interactive systems, 2019. [Trực tuyến]. Địa chỉ: <https://www.iso.org/standard/77520.html>
+9. JALA, “JALA – Shrimp Farm Management”, Google Play. [Trực tuyến]. Địa chỉ: <https://play.google.com/store/apps/details?id=tech.jala.android> [Truy cập: 19/12/2026].
+10. Lê Thị Anh Đào, Nguyễn Công Hậu, “Đánh giá một số chỉ tiêu hóa lý cơ bản trong ao nước nuôi tôm ở huyện Cần Giờ”, Tạp chí Công Thương, số 21, 2020. [Trực tuyến]. Địa chỉ: <https://tapchicongthuong.vn/danh-gia-mot-so-chi-tieu-hoa-ly-co-ban-trong-ao-nuoc-nuoi-tom-o-huyen-can-gio-74961.htm> [Truy cập: 19/12/2026].
+11. Mozilla, “CSS: Cascading Style Sheets”, MDN Web Docs. [Trực tuyến]. Địa chỉ: <https://developer.mozilla.org/en-US/docs/Web/CSS> [Truy cập: 19/12/2026].
+12. Mozilla, “Fetch API”, MDN Web Docs. [Trực tuyến]. Địa chỉ: <https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API> [Truy cập: 19/12/2026].
+13. Mozilla, “HTML: HyperText Markup Language”, MDN Web Docs. [Trực tuyến]. Địa chỉ: <https://developer.mozilla.org/en-US/docs/Web/HTML> [Truy cập: 19/12/2026].
+14. Mozilla, “JavaScript”, MDN Web Docs. [Trực tuyến]. Địa chỉ: <https://developer.mozilla.org/en-US/docs/Web/JavaScript> [Truy cập: 19/12/2026].
+15. Mozilla, “prefers-color-scheme”, MDN Web Docs. [Trực tuyến]. Địa chỉ: <https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme> [Truy cập: 19/12/2026].
+16. Mozilla, “SVG: Scalable Vector Graphics”, MDN Web Docs. [Trực tuyến]. Địa chỉ: <https://developer.mozilla.org/en-US/docs/Web/SVG> [Truy cập: 19/12/2026].
+17. Mozilla, “Window: localStorage property”, MDN Web Docs. [Trực tuyến]. Địa chỉ: <https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage> [Truy cập: 19/12/2026].
+18. Nguyễn Duy Tài, Nguyễn Thị Hạnh Quyên, Nguyễn Văn Hướng, Đào Duy Minh, Nguyễn Thị Hà Giang, Vũ Hoàng Hải, Trần Thùy Anh, “Thực trạng ứng dụng IoT trong nuôi tôm thẻ chân trắng ở ĐBSCL”, Tạp chí Khoa học và Công nghệ Việt Nam, số 12A, 2020, tr. 32–34. [Trực tuyến]. Địa chỉ: <https://vjol.info.vn/khcn/article/view/53197> [Truy cập: 19/12/2026].
+19. Tép Bạc, “Farmext”, App Store. [Trực tuyến]. Địa chỉ: <https://apps.apple.com/us/app/farmext/id1341412392> [Truy cập: 19/12/2026].
+20. Trần Đình Luân, “Nuôi trồng và khai thác hải sản: Động lực phát triển kinh tế biển”, báo cáo tham luận tại tọa đàm Phát triển kinh tế biển: Động lực mới cho phát triển bền vững Đồng bằng sông Cửu Long, 27/6/2025. [Trực tuyến]. Địa chỉ: <https://sdmd2045.ctu.edu.vn/images/2025/0625/8g30%20Bao%20cao%20Tham%20luan%20-%20TS.%20TRAN%20DINH%20LUAN.pdf> [Truy cập: 19/12/2026].
+21. Trần Hoàng Tuân, Nguyễn Tuấn Lộc, Huỳnh Văn Hiền, Trương Hoàng Minh, Trần Ngọc Hải, Robert S. Pomeroy, “Đánh giá hiệu quả sản xuất và tác động của thay đổi thời tiết đến nuôi cá lóc (Channa striata) trong ao ở tỉnh An Giang và Trà Vinh”, Tạp chí Khoa học Trường Đại học Cần Thơ, số chuyên đề Thủy sản (2), 2014, tr. 141–149. [Trực tuyến]. Địa chỉ: <https://ctujsvn.ctu.edu.vn/index.php/ctujsvn/article/download/1858/1961/1961> [Truy cập: 19/12/2026].

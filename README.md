@@ -22,6 +22,12 @@ so-ao/
 ├── firestore.rules     Luật bảo vệ dữ liệu, dán vào Firebase
 ├── prices.json         Bảng giá chung (cán bộ cập nhật)
 ├── alerts.json         Cảnh báo dịch bệnh (cán bộ cập nhật)
+├── progress-report/    Báo cáo tiến độ
+├── thesis/             Tài liệu đồ án
+│   ├── doc/            Báo cáo dạng Word
+│   ├── pdf/            Báo cáo dạng PDF
+│   ├── abs/            Slide trình bày
+│   └── refs/           Danh mục tài liệu tham khảo
 └── README.md
 ```
 
@@ -135,4 +141,4 @@ Người quản lý (cán bộ khuyến nông, hợp tác xã, chi cục) sửa 
 - Mở được website khi không có mạng (service worker), chia sẻ một ao cho nhiều người trong nhà cùng ghi.
 - Nối nguồn giá có bản quyền và bản tin chính thức của cơ quan thủy sản, thú y địa phương.
 - Gửi cảnh báo qua SMS hoặc Zalo, hỏi đáp có chuyên gia trả lời.
-- Khảo sát hộ nuôi thật để kiểm chứng và điều chỉnh các chức năng.
+- Khảo sát thêm hộ nuôi và cho dùng thử website để điều chỉnh các chức năng; thêm dự báo thời tiết.

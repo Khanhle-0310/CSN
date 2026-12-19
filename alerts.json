@@ -1,13 +1,30 @@
 {
-  "source": "Tên đơn vị cập nhật (chi cục, cán bộ thú y, khuyến nông...)",
-  "updated": "2026-12-17T08:00:00+07:00",
+  "source": "Báo SGGP, VTV, Việt Báo (xem bản tin gốc)",
+  "updated": "2026-12-19T16:00:00+07:00",
   "items": [
     {
-      "kind": "Tham khảo: mặn tăng mùa khô",
-      "lv": "Thông tin",
-      "where": "Vùng ven biển ĐBSCL",
-      "note": "Nội dung tham khảo, không phải cảnh báo chính thức. Từ tháng 12 đến tháng 4 độ mặn kênh rạch thường tăng nhanh. Nên đo mặn trước khi lấy nước, chủ động trữ nước ngọt và theo dõi bản tin mặn của địa phương.",
-      "date": "2026-12-17"
+      "kind": "Xâm nhập mặn đến sớm, ở mức cao",
+      "lv": "Chú ý",
+      "where": "Ven biển Đồng Tháp, Vĩnh Long, An Giang, Cà Mau, Tây Ninh",
+      "note": "Viện Khoa học Thủy lợi miền Nam: ranh mặn 4 g/l cuối tuần có thể vào sâu 30-35 km. Vùng ven biển cần khẩn trương tích trữ nước sớm.",
+      "date": "2026-12-18",
+      "url": "https://www.sggp.org.vn/xam-nhap-man-den-dong-bang-song-cuu-long-som-va-o-muc-cao-post887463.html"
+    },
+    {
+      "kind": "Dự báo mặn mùa khô 2026-2027",
+      "lv": "Chú ý",
+      "where": "Đồng bằng sông Cửu Long",
+      "note": "Trên sông Cửu Long, ranh mặn 4 g/l có thể ảnh hưởng đến nơi cách biển 35-45 km trong các đợt triều cường tháng 12, sang tháng 1-2/2027 có thể lấn sâu 50-65 km.",
+      "date": "2026-12-13",
+      "url": "https://vtv.vn/xam-nhap-man-o-dong-bang-song-cuu-long-gay-gat-hon-100261213065816429.htm"
+    },
+    {
+      "kind": "Ổ dịch đốm trắng và hoại tử gan tụy trên tôm thẻ",
+      "lv": "Chú ý",
+      "where": "Xã Hồ Tràm, TP.HCM",
+      "note": "Chi cục Chăn nuôi và Thú y TP.HCM phát hiện ngày 23/9/2026, xét nghiệm có WSSV và AHPND. Tôm bỏ ăn, bơi lờ đờ, mềm vỏ, có đốm trắng ở giáp đầu ngực.",
+      "date": "2026-11-27",
+      "url": "https://vietbao.vn/tphcm-xu-ly-o-dich-benh-tren-tom-tai-xa-ho-tram-617316.html"
     }
   ]
 }

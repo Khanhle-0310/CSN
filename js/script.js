@@ -87,7 +87,8 @@ function showToast(m) {
 
 // ===== 2. TÀI KHOẢN, DỮ LIỆU, GIAO DIỆN SÁNG/TỐI =====
 
-// Dữ liệu trống của một tài khoản mới.
+// Dữ liệu trống của một tài khoản mới. prices (giá nhập tay) và watch (mức báo giá) là của bản
+// cũ, không còn hiện trên trang nhưng vẫn giữ để không mất dữ liệu đã lưu của người dùng.
 const emptyData = () => ({ ponds: [], logs: [], costs: [], prices: [], watch: {}, alerts: [], tips: [] });
 
 // Dữ liệu chính nằm trên Firebase (Firestore). Trong trình duyệt có thêm một bản tạm để trang
@@ -1137,20 +1138,14 @@ function downloadChart(name) {
 // ===== 6. NGUỒN GIÁ VÀ CẢNH BÁO TỰ ĐỘNG =====
 
 // Nguồn giá tự động: file JSON do cán bộ cập nhật (xem README). Nếu không đọc được
-// thì app dùng bản đã lưu hoặc giá nhập tay.
+// thì app dùng bản đã lưu ở lần xem trước.
 const PRICE_FILE = 'prices.json';
 
-// Trạng thái nguồn giá: items (danh sách giá), st (ok, cache, none), demo (đang xem dữ liệu minh họa).
-let priceFeed = { items: [], src: '', upd: '', st: 'idle', demo: false };
+// Trạng thái nguồn giá: items (danh sách giá), st (ok, cache, none).
+let priceFeed = { items: [], src: '', upd: '', st: 'idle' };
 
-// Dữ liệu minh họa, chỉ để xem giao diện.
-const PRICE_DEMO = {
-    src: 'MINH HỌA, không phải giá thật',
-    items: [['Tôm thẻ', 90000], ['Tôm sú', 150000], ['Cá tra', 26000], ['Thức ăn tôm', 620000]]
-};
-
-// Gộp giá nhập tay và giá tự động của một loại, xếp theo ngày.
-const getPrices = (data, n) => [...data.prices.filter(x => x.item == n), ...priceFeed.items.filter(x => x.item == n)].sort(sortByDate);
+// Các giá của một loại, xếp theo ngày.
+const getPrices = n => priceFeed.items.filter(x => x.item == n).sort(sortByDate);
 
 // Kiểm tra nội dung file giá, chỉ nhận mục hợp lệ.
 function readPriceFeed(j) {
@@ -1170,7 +1165,6 @@ function readPriceFeed(j) {
 
 // Tải file giá (prices.json).
 async function loadPriceFeed() {
-    priceFeed.demo = false;
     try {
         const r = await fetch(ROOT + PRICE_FILE, { cache: 'no-store' });
         if (!r.ok)
@@ -1202,10 +1196,7 @@ async function loadPriceFeed() {
 const ALERT_FILE = 'alerts.json';
 
 // Trạng thái nguồn cảnh báo (giống priceFeed).
-let alertFeed = { items: [], src: '', upd: '', st: 'idle', demo: false };
-
-// Cảnh báo minh họa, không phải cảnh báo thật.
-const ALERT_DEMO = [['Ví dụ: cảnh báo mẫu', 'Chú ý', 'Khu vực minh họa', 'Nội dung minh họa để xem giao diện, không phải cảnh báo thật.']];
+let alertFeed = { items: [], src: '', upd: '', st: 'idle' };
 
 // Kiểm tra nội dung file cảnh báo, chỉ nhận mục hợp lệ.
 function readAlertFeed(j) {
@@ -1227,7 +1218,6 @@ function readAlertFeed(j) {
 
 // Tải file cảnh báo (alerts.json).
 async function loadAlertFeed() {
-    alertFeed.demo = false;
     try {
         const r = await fetch(ROOT + ALERT_FILE, { cache: 'no-store' });
         if (!r.ok)
@@ -1371,12 +1361,6 @@ function renderHome() {
     const totals = calcTotals(activeRecords(data, data.costs));
     const net = totals.income - totals.spent;
     const latestAlert = getAlerts(data)[0];
-    const reachedPrices = PRICE_ITEMS.map(x => x[0]).filter(n => {
-        const w = data.watch[n];
-        const a = getPrices(data, n);
-        const l = a[a.length - 1];
-        return w && l && l.v >= w;
-    });
     return `<section class="hero sm">
       <div class="wrap"><span class="pill">📅 ${weekday.charAt(0).toUpperCase() + weekday.slice(1)}, ${formatDate(today)}</span>
       <h1>${greet}, ${escapeHtml(user.name)}</h1>
@@ -1396,8 +1380,6 @@ function renderHome() {
         const last = activeLogs(data, p.id).sort(sortLog).pop();
         return `<div class="li"><span><b>${escapeHtml(p.name)}</b> <span class="mute">· ${escapeHtml(p.sp)}</span><br>${ageTag(p)} ${n ? `<span class="tag">✓ Đã ghi ${n} lần</span>` : `<span class="tag warn">Chưa ghi hôm nay</span>`}${!n && last ? ` <span class="mute small">Lần cuối: ${dayLabel(last.date)}</span>` : ''}</span><button class="btn ${n ? 'alt ' : ''}sm" data-act="logPond" data-id="${p.id}">${n ? 'Ghi thêm' : 'Ghi ngay'}</button></div>`;
     }).join('')}</div>
- ${reachedPrices.length ? `<div class="card"><span class="tag warn">Giá đạt mức bạn đặt</span>
-      <p style="margin:8px 0 0">${escapeHtml(reachedPrices.join(', '))}</p><button class="btn alt sm" data-go="price">Xem giá</button></div>` : ''}
  <h2 class="sec">Chức năng</h2>
       <div class="grid tiles">${[
         ['log', '📒', 'Nhật ký nuôi', 'Cho ăn, đo nước, biểu đồ'],
@@ -1689,37 +1671,26 @@ function renderCost() {
 
 // ----- GIÁ THỊ TRƯỜNG -----
 function renderPrice() {
-    const data = getData();
-    const rows = PRICE_ITEMS.map(([n, u]) => {
-        const a = getPrices(data, n);
+    const row = ([n, u]) => {
+        const a = getPrices(n);
         if (!a.length)
             return `<div class="li"><span><b>${n}</b><br><span class="mute small">Chưa có giá</span></span></div>`;
         const l = a[a.length - 1];
         const p = a[a.length - 2];
         const df = p ? l.v - p.v : 0;
-        const feed = n.startsWith('Thức ăn');
-        const w = data.watch[n];
-        const cls = df == 0 ? 'warn' : ((df > 0) !== feed ? '' : 'bad');
-        return `<div class="li"><span><b>${n}</b><br><span class="mute small">${formatDate(l.date)} · ${escapeHtml(l.where || '')}</span> ${l.auto ? '<span class="tag">Tự động</span>' : '<span class="tag warn">Nhập tay</span>'}${w ? `<br>${l.v >= w ? '<span class="tag warn">Đạt mức báo ' + formatNumber(w) + '</span>' : '<span class="mute small">Báo khi từ ' + formatNumber(w) + ' trở lên</span>'}` : ''}</span><span class="r"><b>${formatNumber(l.v)} ${u}</b><br>${p ? `<span class="tag ${cls}">${df < 0 ? '▼' : df > 0 ? '▲' : '='} ${formatNumber(Math.abs(df))}</span>` : ''}<br>${miniChart(a.slice(-8).map(x => x.v))}</span></div>`;
-    }).join('');
-    const recentPrices = [...data.prices].sort(sortByDate).reverse().slice(0, 8);
-    const feedStatus = priceFeed.demo ? `<span class="tag bad">Dữ liệu minh họa</span> ${escapeHtml(priceFeed.src)}` : priceFeed.st == 'ok' ? `<span class="tag">Đã kết nối</span> Nguồn: ${escapeHtml(priceFeed.src || 'chưa ghi')} · cập nhật ${escapeHtml(priceFeed.upd || 'chưa rõ')}` : priceFeed.st == 'cache' ? `<span class="tag warn">Đang dùng bản đã lưu</span> Không tải được nguồn mới. Nguồn: ${escapeHtml(priceFeed.src || 'chưa ghi')} · cập nhật ${escapeHtml(priceFeed.upd || 'chưa rõ')}` : `<span class="tag warn">Chưa kết nối</span> Chưa tìm thấy file bảng giá (${escapeHtml(PRICE_FILE)}).`;
-    return `<div class="wrap pgx">${pageHead('📈', 'Giá thị trường')}
+        const cls = df == 0 ? 'warn' : ((df > 0) !== n.startsWith('Thức ăn') ? '' : 'bad');
+        return `<div class="li"><span><b>${n}</b><br><span class="mute small">${escapeHtml(l.where)}<br>Ngày ${formatDate(l.date)}</span></span><span class="r prc"><b>${formatNumber(l.v)}</b> <span class="mute small">${u}</span>${p ? `<br><span class="tag ${cls}">${df < 0 ? '▼' : df > 0 ? '▲' : '='} ${formatNumber(Math.abs(df))}</span><br>${miniChart(a.slice(-8).map(x => x.v))}` : ''}</span></div>`;
+    };
+    const isFeed = x => x[0].startsWith('Thức ăn');
+    const status = { idle: 'Đang tải giá...', cache: 'Chưa tải được giá mới, đang hiện giá của lần xem trước.', none: 'Chưa có bảng giá hoặc chưa tải được. Hãy thử mở lại trang.' }[priceFeed.st];
+    return `<div class="wrap pgx">${pageHead('📈', 'Giá thị trường', 'Giá tôm, cá tại ao và giá thức ăn, kèm ngày và nguồn.')}
+ ${status ? `<p class="note">${status}</p>` : ''}
+ <div class="pair"><div class="card">
+      <h2>🦐 Tôm, cá</h2>${PRICE_ITEMS.filter(x => !isFeed(x)).map(row).join('')}</div>
  <div class="card">
-      <h2>💹 Giá mới nhất</h2>${rows}
-      <div class="note">Giá do bạn hoặc cán bộ nhập từ đại lý, thương lái, hợp tác xã. Không phải giá thời gian thực.</div></div>
- <div class="card">
-      <h2>➕ Nhập giá hỏi được</h2>
-      <div class="form2"><label>Loại<select id="pi">${PRICE_ITEMS.map(x => `<option>${x[0]}</option>`).join('')}</select></label>
-      <label>Giá (đồng)<input id="pv" type="number" inputmode="numeric" min="0"></label></div>
- <label>Hỏi ở đâu, cỡ nào<input id="pl" placeholder="Đại lý, thương lái, cỡ 50 con/kg..."></label>
-      <label>Báo khi giá đạt từ (không bắt buộc)<input id="pw" type="number" inputmode="numeric" min="0"></label><button class="btn" data-act="addPrice">💾 Lưu giá</button></div>
- <div class="card">
-      <h2>📜 Lịch sử nhập</h2>${recentPrices.length ? recentPrices.map(x => `<div class="li"><span><b>${escapeHtml(x.item)}</b> ${formatNumber(x.v)}<br><span class="mute small">${formatDate(x.date)} ${escapeHtml(x.where || '')}</span></span><button class="btn alt sm" data-del="prices:${x.id}">Xóa</button></div>`).join('') : emptyBox('Chưa có giá nào.')}</div>
- <details class="card more"><summary>⚙️ Nguồn giá tự động</summary>
-      <p style="margin:8px 0">${feedStatus}</p><button class="btn alt sm" data-act="feed">Làm mới</button> <button class="btn alt sm" data-act="demo">${priceFeed.demo ? 'Tắt minh họa' : 'Xem thử với dữ liệu minh họa'}</button>
- <p class="mute small">Giá chỉ mới bằng người cập nhật file bảng giá. App tự đọc lại mỗi lần mở trang này.</p></details></div>`;
+      <h2>🌾 Thức ăn</h2>${PRICE_ITEMS.filter(isFeed).map(row).join('')}</div></div></div>`;
 }
+
 
 // ----- CẨM NANG KỸ THUẬT -----
 function renderGuide() {
@@ -1790,16 +1761,16 @@ const guideQuick = () => `<div class="card">
 // ----- CẢNH BÁO DỊCH BỆNH -----
 function renderAlert() {
     const alerts = getAlerts();
-    const feedStatus = alertFeed.demo ? '<span class="tag bad">Dữ liệu minh họa</span> Không phải cảnh báo thật.' : alertFeed.st == 'ok' ? `<span class="tag">Đã kết nối</span> Nguồn khai báo: ${escapeHtml(alertFeed.src || 'chưa ghi')} · cập nhật ${escapeHtml(alertFeed.upd || 'chưa rõ')}. ${alertFeed.items.length ? 'Có ' + alertFeed.items.length + ' cảnh báo.' : 'Hiện không có cảnh báo nào.'}` : alertFeed.st == 'cache' ? `<span class="tag warn">Đang dùng bản đã lưu</span> Không tải được nguồn mới. Nguồn khai báo: ${escapeHtml(alertFeed.src || 'chưa ghi')} · cập nhật ${escapeHtml(alertFeed.upd || 'chưa rõ')}.` : `<span class="tag warn">Chưa kết nối</span> Chưa tìm thấy file ${escapeHtml(ALERT_FILE)}.`;
-    return `<div class="wrap pgx">${pageHead('🚨', 'Cảnh báo dịch bệnh', 'Tin cảnh báo từ cơ quan, cách nhận biết bệnh thường gặp và cách báo dịch.')}
+    const source = a => a.url ? `<a class="lnk small" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">Xem bản tin gốc (${escapeHtml(a.url.split('/')[2].replace(/^www\./, ''))}) ↗</a>` : `<span class="mute small">Nguồn: ${escapeHtml(alertFeed.src || 'chưa ghi')}</span>`;
+    const empty = alertFeed.st == 'idle' ? 'Đang tải cảnh báo...' : alertFeed.st == 'none' ? 'Chưa tải được cảnh báo. Hãy thử mở lại trang.' : 'Hiện không có cảnh báo nào.';
+    return `<div class="wrap pgx">${pageHead('🚨', 'Cảnh báo dịch bệnh', 'Tin cảnh báo mới, cách nhận biết bệnh thường gặp và cách báo dịch.')}
  <div class="card">
-      <h2>📣 Cảnh báo gần đây</h2>${alerts.length ? alerts.slice(0, 10).map(a => `<div class="li"><span>${levelTag(a.lv)} <b>${escapeHtml(a.kind)}</b> · ${escapeHtml(a.where)}<br><span class="mute small">${formatDate(a.date)} ${escapeHtml(a.note)}</span><br><span class="tag warn">Từ nguồn: ${escapeHtml(alertFeed.src || 'chưa ghi')}</span>${a.url ? ` <a class="lnk" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">Bản tin gốc ↗</a>` : ''}</span></div>`).join('') : emptyBox('Chưa có cảnh báo.')}
-      <p class="small" style="margin:10px 0 0">${feedStatus}</p></div>
- <div class="card">
-      <h2>🦠 Nhận biết vấn đề thường gặp</h2>${DISEASES.map(x => `<details><summary>${x[0]}</summary>
-      <p style="margin:0 0 4px"><b>Dấu hiệu:</b> ${x[1]}</p>
-      <p style="margin:0 0 8px"><b>Nên làm:</b> ${x[2]}</p></details>`).join('')}
-      <p class="mute small">Thông tin tham khảo, không đưa liều thuốc hay hóa chất.</p></div>
+      <h2>📣 Cảnh báo gần đây</h2>
+      ${alertFeed.st == 'cache' ? '<p class="note">Chưa tải được tin mới, đang hiện cảnh báo của lần xem trước.</p>' : ''}
+      ${alerts.length ? alerts.slice(0, 10).map(a => `<div class="li"><div class="news"><div class="news-h"><b>${escapeHtml(a.kind)}</b>${levelTag(a.lv)}</div>
+      <p class="mute small">${formatDate(a.date)} · ${escapeHtml(a.where)}</p>
+      <p>${escapeHtml(a.note)}</p>${source(a)}</div></div>`).join('') : emptyBox(empty)}
+      <p class="morenews"><a class="lnk" href="https://nongnghiepmoitruong.vn/dich-benh-thuy-san-tag108216/" target="_blank" rel="noopener noreferrer">📰 Tin tức dịch bệnh thủy sản (báo chuyên ngành) ↗</a></p></div>
  <div class="card alertc">
       <h2>📞 Ao nghi bị bệnh? Báo ngay</h2>
       <ol class="list">
@@ -1807,15 +1778,13 @@ function renderAlert() {
       <li>Không xả nước ao bệnh ra kênh chung; không dùng chung dụng cụ với ao khác.</li>
       <li>Ghi "Bất thường" vào Nhật ký: dấu hiệu, giờ phát hiện, số con chết. Cán bộ sẽ cần thông tin này.</li></ol>
       <div class="row2"><button class="btn" data-act="logSick">⚠️ Ghi bất thường vào Nhật ký</button></div></div>
- <details class="card more"><summary>⚙️ Nguồn cảnh báo và nơi hỏi tin chính thức</summary>
-      <p style="margin:8px 0">${feedStatus}</p><button class="btn alt sm" data-act="feedA">Làm mới</button> <button class="btn alt sm" data-act="demoA">${alertFeed.demo ? 'Tắt minh họa' : 'Xem thử với dữ liệu minh họa'}</button>
- <div class="note">App chỉ hiện nội dung file do đơn vị quản lý cập nhật và không tự xác minh được. Người quản lý file chịu trách nhiệm về độ chính xác. Khi có dịch, hãy báo cán bộ thú y hoặc chi cục địa phương.</div>
-      <p style="margin:12px 0 4px">• <b>Quan trắc môi trường nuôi:</b> Cục Thủy sản và Kiểm ngư ở trung ương, cùng cơ quan thủy sản của tỉnh.</p>
-      <p style="margin:4px 0">• <b>Dịch bệnh thủy sản:</b> số liệu báo cáo qua Sở Nông nghiệp và Môi trường, chi cục thú y vùng và Cục Chăn nuôi và Thú y.</p>
- <p style="margin:4px 0">• <b>Cách nối nguồn:</b> hỏi chi cục hoặc cán bộ khuyến nông xã có bản tin quan trắc, cảnh báo định kỳ nào, rồi nhờ họ đưa nội dung vào file alerts.json.</p>
-      <p style="margin:4px 0"><a class="lnk" href="https://nongnghiepmoitruong.vn/dich-benh-thuy-san-tag108216/" target="_blank" rel="noopener noreferrer">Tin tức dịch bệnh thủy sản (báo chuyên ngành) ↗</a></p>
- <p class="mute small">Tên đơn vị có thể thay đổi sau sắp xếp bộ máy, hãy hỏi địa phương.</p></details></div>`;
+ <div class="card">
+      <h2>🦠 Nhận biết vấn đề thường gặp</h2>${DISEASES.map(x => `<details><summary>${x[0]}</summary>
+      <p style="margin:0 0 4px"><b>Dấu hiệu:</b> ${x[1]}</p>
+      <p style="margin:0 0 8px"><b>Nên làm:</b> ${x[2]}</p></details>`).join('')}
+      <p class="mute small">Thông tin tham khảo, không đưa liều thuốc hay hóa chất.</p></div></div>`;
 }
+
 
 // ===== 8. XỬ LÝ BẤM NÚT, CHUYỂN TRANG, KHỞI ĐỘNG =====
 
@@ -2279,41 +2248,6 @@ const actions = {
         renderPage();
     },
 
-    // --- Giá ---
-    addPrice() {
-        const v = +$('#pv').value;
-        if (!(v > 0)) {
-            showToast('Nhập giá');
-            $('#pv').focus();
-            return;
-        }
-        const data = getData();
-        const n = $('#pi').value;
-        data.prices.push({ id: Date.now(), item: n, v, where: $('#pl').value.trim(), date: todayString() });
-        const w = +$('#pw').value;
-        if (w > 0)
-            data.watch[n] = w;
-        saveStore();
-        showToast('Đã lưu giá');
-        renderPage();
-    },
-    feed() {
-        showToast('Đang tải bảng giá...');
-        loadPriceFeed();
-    },
-    demo() {
-        if (priceFeed.demo) {
-            loadPriceFeed();
-            return;
-        }
-        priceFeed.demo = true;
-        priceFeed.st = 'demo';
-        priceFeed.src = PRICE_DEMO.src;
-        priceFeed.upd = '';
-        priceFeed.items = PRICE_DEMO.items.map((x, i) => ({ id: 'd' + i, item: x[0], v: x[1], where: 'minh họa', date: todayString(), auto: 1 }));
-        renderPage();
-    },
-
     // --- Cẩm nang ---
     guideTab(b) {
         guideTab = b.dataset.v;
@@ -2334,22 +2268,6 @@ const actions = {
     },
 
     // --- Cảnh báo ---
-    feedA() {
-        showToast('Đang tải cảnh báo...');
-        loadAlertFeed();
-    },
-    demoA() {
-        if (alertFeed.demo) {
-            loadAlertFeed();
-            return;
-        }
-        alertFeed.demo = true;
-        alertFeed.st = 'demo';
-        alertFeed.src = 'MINH HỌA';
-        alertFeed.upd = '';
-        alertFeed.items = ALERT_DEMO.map((x, i) => ({ id: 'd' + i, kind: x[0], lv: x[1], where: x[2], note: x[3], url: '', date: todayString(), auto: 1 }));
-        renderPage();
-    },
     // Mở Nhật ký với loại "Bất thường" đã chọn sẵn.
     logSick() {
         Object.assign(getData(), { lastType: 'sick', logMode: 'single' });

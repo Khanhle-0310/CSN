@@ -63,7 +63,7 @@ Cách hoạt động, ví dụ khi bấm "Lưu ao": nút có `data-act="savePond
 
 Trên Firestore, tài liệu `users/<mã>` giữ ao, giá, ghi chú; `users/<mã>/months/<năm-tháng>` giữ nhật ký và chi phí của tháng đó. Mỗi mục lưu riêng theo mã nên hai máy ghi hai mục khác nhau không đè lên nhau; cùng sửa một ao thì lần gửi sau được giữ.
 
-Dữ liệu của tài khoản đang đăng nhập nằm trong `account.d`, gồm `ponds` (ao), `logs` (nhật ký: ao, ngày, giờ, loại, giá trị, ghi chú), `costs` (chi phí), `prices` (giá nhập tay), `watch` (mức báo giá), `tips` (ghi chú kỹ thuật), `lastPond`, `lastType`, `logMode` (ao, loại và kiểu ghi nhật ký chọn lần trước, chỉ nhớ trên từng máy).
+Dữ liệu của tài khoản đang đăng nhập nằm trong `account.d`, gồm `ponds` (ao), `logs` (nhật ký: ao, ngày, giờ, loại, giá trị, ghi chú), `costs` (chi phí), `prices`, `watch` (giá nhập tay và mức báo giá của bản cũ, không còn dùng), `tips` (ghi chú kỹ thuật), `lastPond`, `lastType`, `logMode` (ao, loại và kiểu ghi nhật ký chọn lần trước, chỉ nhớ trên từng máy).
 
 Vụ nuôi: mỗi ao có danh sách `crops` (tên vụ, ngày bắt đầu, ngày kết thúc, loài, ngày thả); `pond.crop` là mã vụ đang nuôi, bằng 0 khi ao đang nghỉ. Mỗi nhật ký và khoản chi có `crop` là mã vụ của nó. `normalizeData()` tự gom dữ liệu ghi trước khi có chức năng này vào "Vụ 1". `cropReport()` tính báo cáo: giá thành = tổng chi ÷ sản lượng, FCR = tổng thức ăn ÷ sản lượng.
 
@@ -80,16 +80,15 @@ Lưu ý: một số dòng HTML trong các hàm `renderXxx()` còn dài vì HTML 
 | Quản lý ao nuôi | `html/ao-nuoi.html` | Thêm, sửa, xóa ao; bắt đầu, kết thúc, mở lại vụ nuôi; báo cáo vụ (lãi lỗ, sản lượng, giá thành, FCR); ngày tuổi, số lần ghi, ghi gần nhất, chi phí của từng ao; nút ghi nhật ký nhanh |
 | Nhật ký nuôi | `html/nhat-ky.html` | Lần ghi gần nhất của từng chỉ số (so với khoảng tham khảo); ghi nhanh pH, độ mặn, nhiệt độ, oxy một lần; ghi từng mục theo ngày, giờ; gợi ý lần ghi trước; lịch sử theo ngày; biểu đồ bấm "Tải biểu đồ" mới hiện, lưu được thành ảnh PNG |
 | Quản lý chi phí | `html/chi-phi.html` | Chi, thu, lãi lỗ, giá thành mỗi ký; lọc theo ao, theo vụ đang nuôi hoặc mọi vụ; chi theo hạng mục |
-| Giá thị trường | `html/gia.html` | Giá tôm, cá, thức ăn; xu hướng; mức báo giá; nguồn tự động |
+| Giá thị trường | `html/gia.html` | Giá tôm, cá, thức ăn mới nhất đọc từ `prices.json`, kèm ngày và nguồn |
 | Cẩm nang kỹ thuật | `index.html#guide` | Theo loài (thông số, giai đoạn nuôi, cho ăn, rủi ro, nguồn), việc hằng ngày, lịch theo mùa ở ĐBSCL, xử lý nhanh tình huống, ghi chú riêng |
 | Cảnh báo dịch bệnh | `index.html#alert` | Cảnh báo từ file của cán bộ, cách nhận biết bệnh, ghi bất thường vào Nhật ký |
 | Đồng bộ dữ liệu | nút ☁️ trên đầu trang | Tự gửi và tải dữ liệu giữa các máy; bấm để đồng bộ ngay hoặc xem lỗi |
 
 ## Cách chạy
 
-1. Điền `FIREBASE_CONFIG` (xem mục "Kết nối Firebase"), rồi mở `index.html` bằng trình duyệt khi có mạng. Ở cách này trình duyệt chặn đọc `prices.json` và `alerts.json`, nên phần giá và cảnh báo tự động báo "Chưa kết nối".
+1. Điền `FIREBASE_CONFIG` (xem mục "Kết nối Firebase"), rồi mở `index.html` bằng trình duyệt khi có mạng. Ở cách này trình duyệt chặn đọc `prices.json` và `alerts.json`, nên trang Giá và Cảnh báo chưa có số liệu.
 2. Để chạy đầy đủ, đưa cả thư mục lên một máy chủ web, ví dụ GitHub Pages (Settings → Pages → Deploy from a branch → main, thư mục root). Giữ nguyên cấu trúc thư mục.
-3. Muốn xem thử giao diện giá và cảnh báo khi chưa có file, bấm "Xem thử với dữ liệu minh họa" ở trang Giá thị trường hoặc Cảnh báo. Dữ liệu này có nhãn minh họa, không phải số thật.
 
 ## Cập nhật giá và cảnh báo
 

@@ -1047,18 +1047,43 @@ ol.list {
   font-size: 15px;
 }
 
-/* Khung thu gọn (cài đặt nguồn giá, nguồn cảnh báo) */
-details.card.more {
-  padding: 4px 18px;
+/* Trang Giá: hai khung cạnh nhau trên màn hình lớn, giá to và không xuống dòng */
+.pair {
+  display: grid;
+  gap: 0 22px;
 }
 
-details.card.more > summary {
-  font-weight: 700;
-  min-height: 52px;
+@media (min-width: 800px) {
+  .pair {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
 }
 
-details.card.more[open] {
-  padding-bottom: 18px;
+.prc {
+  white-space: nowrap;
+}
+
+.prc > b {
+  font-size: 20px;
+}
+
+/* Trang Cảnh báo: mỗi tin gồm tên, mức độ, ngày và nơi, nội dung, link nguồn */
+.news-h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.news p {
+  margin: 4px 0;
+}
+
+.morenews {
+  margin: 8px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
 }
 
 .alertc {

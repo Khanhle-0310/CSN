@@ -1,5 +1,12 @@
 {
-  "source": "Tên đơn vị cập nhật (hợp tác xã, chi cục, đại lý...)",
-  "updated": "2026-10-06T08:00:00+07:00",
-  "items": []
+  "source": "Tepbac.com (tôm, cá, thức ăn tôm), Báo Dân trí (thức ăn cá)",
+  "updated": "2026-12-19T16:00:00+07:00",
+  "items": [
+    { "item": "Tôm thẻ", "v": 130000, "where": "Tại ao, cỡ 50 con/kg (Tepbac.com)", "date": "2026-12-19" },
+    { "item": "Tôm sú", "v": 300000, "where": "Tại ao, cỡ 30 con/kg, có nơi chỉ 140.000 (Tepbac.com)", "date": "2026-12-18" },
+    { "item": "Cá tra", "v": 35000, "where": "Cá tra tại ao (Tepbac.com)", "date": "2026-12-18" },
+    { "item": "Cá lóc", "v": 38000, "where": "Cá nuôi tại ao (Tepbac.com)", "date": "2026-12-18" },
+    { "item": "Thức ăn tôm", "v": 762500, "where": "Tôm thẻ, từ 30.500 đ/kg quy ra bao 25 kg (Tepbac.com)", "date": "2026-06-06" },
+    { "item": "Thức ăn cá", "v": 337500, "where": "Cá tra, 13.500 đ/kg quy ra bao 25 kg (Báo Dân trí)", "date": "2026-12-02" }
+  ]
 }

@@ -50,6 +50,32 @@ const formatNumber = n => new Intl.NumberFormat('vi-VN').format(Math.round(n));
 // Định dạng số đo, giữ tối đa 2 chữ số thập phân: 6.5 -> 6,5.
 const formatValue = n => new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 }).format(+n);
 
+// Đọc số gõ theo kiểu Việt Nam: "1.500" là 1500, "6,5" hoặc "6.5" là 6,5.
+// Trả về { v: số } hoặc { error: lỗi }, ô trống thì {}. Nơi gọi thêm tên ô vào trước câu báo lỗi.
+function parseNumber(text) {
+    const s = String(text).trim();
+    if (s === '')
+        return {};
+    // Dấu chấm chia từng nhóm 3 số là dấu phân cách hàng nghìn.
+    if (/^[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(s))
+        return { v: +s.replace(/\./g, '').replace(',', '.') };
+    // "1,500" có thể là 1500 hoặc 1,5: hỏi lại chứ không đoán.
+    if (/^[1-9]\d{0,2},\d{3}$/.test(s))
+        return { error: `ghi "${s}" dễ nhầm, hãy gõ ${s.replace(',', '')} hoặc ${s.replace(/0+$/, '').replace(/,$/, '')}` };
+    if (!/^(\d+[.,]?\d*|[.,]\d+)$/.test(s))
+        return { error: 'phải là số, ví dụ 6,5' };
+    return { v: +s.replace(',', '.') };
+}
+
+// Đọc số tiền: "1500000" hoặc "1.500.000". Trả về NaN nếu không phải số tiền.
+const parseMoney = text => /^(\d+|\d{1,3}([., ]\d{3})+)$/.test(text.trim()) ? +text.replace(/\D/g, '') : NaN;
+
+// Câu báo khi ô số tiền trống hoặc gõ sai.
+const moneyError = text => text.trim() ? 'Số tiền phải là số, ví dụ 1.500.000' : 'Nhập số tiền';
+
+// Số để điền sẵn vào ô nhập khi sửa: 6.5 -> "6,5".
+const inputValue = n => String(n ?? '').replace('.', ',');
+
 // Đổi ngày thành chuỗi năm-tháng-ngày theo giờ của máy (giờ Việt Nam).
 const dateString = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
@@ -642,16 +668,17 @@ const BOTTOM_MENU = ['home', 'log', 'pond', 'cost', 'guide'];
 const SPECIES_LIST = ['Tôm thẻ chân trắng', 'Tôm sú', 'Cá tra', 'Cá lóc', 'Tôm - lúa', 'Khác'];
 
 // Các loại ghi nhật ký.
-//   num: có nhập số; sum: cộng dồn trong ngày (cho ăn, thay nước, thu hoạch); hint: gợi ý ghi chú.
+//   num: có nhập số; sum: cộng dồn trong ngày (cho ăn, thay nước, thu hoạch); hint: gợi ý ghi chú;
+//   max: số lớn nhất có thể có trong thực tế, lớn hơn là gõ nhầm nên không cho lưu.
 const LOG_TYPES = {
     feed: { icon: '🍤', name: 'Cho ăn', unit: 'kg', num: 1, sum: 1, hint: 'Loại thức ăn, cữ mấy, tôm cá ăn hết hay dư...' },
-    sal: { icon: '🧂', name: 'Độ mặn', unit: '‰', num: 1, hint: 'Đo trong ao hay ngoài kênh, trước hay sau lấy nước...' },
-    ph: { icon: '🧪', name: 'pH', unit: '', num: 1, hint: 'Đo buổi sáng hay buổi chiều...' },
-    temp: { icon: '🌡️', name: 'Nhiệt độ', unit: '°C', num: 1, hint: 'Trời nắng, mưa, âm u...' },
-    do: { icon: '💨', name: 'Oxy hòa tan', unit: 'mg/L', num: 1, hint: 'Đo lúc mấy giờ, quạt đang chạy hay tắt...' },
-    alk: { icon: '⚗️', name: 'Độ kiềm', unit: 'mg/L', num: 1, hint: 'Đo bằng bộ test hay máy...' },
-    level: { icon: '🌊', name: 'Mực nước', unit: 'cm', num: 1, hint: '' },
-    water: { icon: '💧', name: 'Thay nước', unit: '%', num: 1, sum: 1, hint: 'Lấy nước từ đâu, đã lắng lọc chưa...' },
+    sal: { icon: '🧂', name: 'Độ mặn', unit: '‰', num: 1, max: 70, hint: 'Đo trong ao hay ngoài kênh, trước hay sau lấy nước...' },
+    ph: { icon: '🧪', name: 'pH', unit: '', num: 1, max: 14, hint: 'Đo buổi sáng hay buổi chiều...' },
+    temp: { icon: '🌡️', name: 'Nhiệt độ', unit: '°C', num: 1, max: 45, hint: 'Trời nắng, mưa, âm u...' },
+    do: { icon: '💨', name: 'Oxy hòa tan', unit: 'mg/L', num: 1, max: 30, hint: 'Đo lúc mấy giờ, quạt đang chạy hay tắt...' },
+    alk: { icon: '⚗️', name: 'Độ kiềm', unit: 'mg/L', num: 1, max: 1000, hint: 'Đo bằng bộ test hay máy...' },
+    level: { icon: '🌊', name: 'Mực nước', unit: 'cm', num: 1, max: 1000, hint: '' },
+    water: { icon: '💧', name: 'Thay nước', unit: '%', num: 1, max: 100, sum: 1, hint: 'Lấy nước từ đâu, đã lắng lọc chưa...' },
     harvest: { icon: '🧺', name: 'Thu hoạch', unit: 'kg', num: 1, sum: 1, hint: 'Cỡ con/kg, giá bán, thu tỉa hay thu hết...' },
     med: { icon: '💊', name: 'Thuốc, chế phẩm', unit: '', num: 0, hint: 'Tên sản phẩm, lý do dùng, ai hướng dẫn...' },
     sick: { icon: '⚠️', name: 'Bất thường', unit: '', num: 0, hint: 'Dấu hiệu: nổi đầu, bỏ ăn, đốm trắng, chết rải rác...' }
@@ -915,8 +942,8 @@ const QUICK_FIXES = [
 // Tiêu đề đầu trang kèm một dòng mô tả.
 const pageHead = (icon, title, sub) => `<div class="phead"><h1>${icon} ${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>`;
 
-// Ô thống kê nhỏ (nhãn và con số).
-const statBox = (l, v, c = '') => `<div class="stat ${c}"><span>${l}</span><b>${v}</b></div>`;
+// Ô thống kê nhỏ (nhãn và con số). --n là số ký tự, CSS dùng để thu nhỏ chữ khi số dài.
+const statBox = (l, v, c = '') => `<div class="stat ${c}"><span>${l}</span><b style="--n:${String(v).length}">${v}</b></div>`;
 
 // Khung thông báo khi chưa có dữ liệu.
 const emptyBox = t => `<p class="empty">${t}</p>`;
@@ -973,16 +1000,14 @@ const rangeTag = (v, r) => {
     return '<span class="tag">Trong khoảng TK</span>';
 };
 
-// Đọc số người dùng gõ ("7,6" hoặc "7.6"). Trả về { v: số } hoặc { error: lỗi }, ô trống thì {}.
+// Đọc số đo người dùng gõ và kiểm tra giới hạn. Trả về { v: số } hoặc { error: lỗi }, ô trống thì {}.
 function parseMeasure(type, text) {
-    const s = String(text).trim().replace(',', '.');
-    if (s === '')
-        return {};
-    const v = +s;
-    if (!Number.isFinite(v) || v < 0)
-        return { error: `${LOG_TYPES[type].name} phải là số, ví dụ 6,5` };
-    if (type == 'ph' && v > 14)
-        return { error: 'pH chỉ từ 0 đến 14, hãy kiểm tra lại' };
+    const { name, unit, max } = LOG_TYPES[type];
+    const { v, error } = parseNumber(text);
+    if (error)
+        return { error: name + ' ' + error };
+    if (max && v > max)
+        return { error: `${name} chỉ từ 0 đến ${formatValue(max)}${unit ? ' ' + unit : ''}, hãy kiểm tra lại` };
     return { v };
 }
 
@@ -1163,6 +1188,14 @@ function readPriceFeed(j) {
     return validItems.length;
 }
 
+// Vẽ lại trang khi tải xong giá hoặc cảnh báo. Màn hình thêm ao đầu tiên không hiện hai mục này,
+// và đang nhập dở thì để yên, tránh xóa mất chữ vừa gõ.
+function showFeed(page) {
+    const locked = document.body.classList.contains('locked');
+    if ((currentPage == page || currentPage == 'home') && !locked && !isTyping())
+        renderPage();
+}
+
 // Tải file giá (prices.json).
 async function loadPriceFeed() {
     try {
@@ -1188,8 +1221,7 @@ async function loadPriceFeed() {
         }
         catch (x) { }
     }
-    if (currentPage == 'price' || currentPage == 'home')
-        renderPage();
+    showFeed('price');
 }
 
 // Nguồn cảnh báo: file JSON do chi cục hoặc cán bộ cập nhật. App không xác minh được nội dung file.
@@ -1244,8 +1276,7 @@ async function loadAlertFeed() {
         }
         catch (x) { }
     }
-    if (currentPage == 'alert' || currentPage == 'home')
-        renderPage();
+    showFeed('alert');
 }
 
 // Cảnh báo từ file của cơ quan, mới nhất trước. (Cảnh báo do bà con tự nhập ở bản cũ chỉ
@@ -1268,6 +1299,9 @@ let justSaved = [];
 let reportView = null;
 
 let startCropPond = null;
+
+// Nhật ký hoặc khoản chi đang sửa, dạng 'logs:<mã>' hoặc 'costs:<mã>' ('' là không sửa gì).
+let editKey = '';
 
 
 let costScope = 'current';
@@ -1402,7 +1436,7 @@ const pondForm = pond => {
       <h2>${pond ? '✏️ Sửa ao: ' + escapeHtml(p.name) : first ? '🐟 Thêm ao nuôi đầu tiên' : '➕ Thêm ao mới'}</h2>
       <label>Tên ao<input id="pn" placeholder="Ví dụ: Ao 1, Ao sau nhà" value="${escapeHtml(p.name || '')}"></label>
       <label>Đối tượng nuôi<select id="ps">${SPECIES_LIST.map(s => `<option ${s == p.sp ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
- <div class="form2"><label>Diện tích (m²)<input id="pa" type="number" inputmode="decimal" min="0" value="${p.area || ''}"></label>
+ <div class="form2"><label>Diện tích (m²)<input id="pa" type="text" inputmode="decimal" autocomplete="off" value="${inputValue(p.area || '')}"></label>
       ${pond && !pond.crop ? '' : `<label>Ngày thả giống<input id="pd" type="date" value="${escapeHtml(p.stock || '')}"></label>`}</div>
       <label>Ghi chú<input id="pt" placeholder="Nguồn giống, mật độ thả..." value="${escapeHtml(p.note || '')}"></label>
  <div class="row2"><button class="btn" data-act="savePond">${pond ? 'Lưu thay đổi' : first ? 'Lưu ao và bắt đầu' : 'Lưu ao'}</button>${pond ? '<button class="btn alt" data-act="cancelEdit">Hủy</button>' : ''}</div></div>`;
@@ -1577,6 +1611,31 @@ function updateLogForm() {
     $('#lprev').innerHTML = hint;
 }
 
+// Hai nút Sửa, Xóa của một nhật ký hoặc khoản chi.
+const recordButtons = key => `<span class="acts"><button class="btn alt sm" data-act="editRecord" data-v="${key}">Sửa</button><button class="btn alt sm" data-del="${key}">Xóa</button></span>`;
+
+// Khung sửa một nhật ký, hiện ngay tại dòng đó trong danh sách.
+const logEditForm = l => {
+    const t = LOG_TYPES[l.type] || LOG_TYPES.sick;
+    return `<div class="editbox"><b>✏️ Sửa: ${t.icon} ${t.name}</b>
+      <div class="form2"><label>Ngày<input id="ed" class="ei" type="date" value="${escapeHtml(l.date)}" max="${todayString()}"></label>
+      <label>Giờ<input id="eh" class="ei" type="time" value="${escapeHtml(l.time)}"></label></div>
+      ${t.num ? `<label>Giá trị ${t.unit ? `<span class="mute">(${t.unit})</span>` : ''}<input id="ev" class="ei" type="text" inputmode="decimal" autocomplete="off" value="${escapeHtml(inputValue(l.val))}"></label>` : ''}
+      <label>Ghi chú<input id="en" class="ei" value="${escapeHtml(l.note)}"></label>
+      <div class="row2"><button class="btn" data-act="saveRecord">Lưu thay đổi</button><button class="btn alt" data-act="cancelRecord">Hủy</button></div></div>`;
+};
+
+// Khung sửa một khoản chi hoặc thu.
+const costEditForm = c => {
+    const option = x => `<option ${x == c.cat ? 'selected' : ''}>${x}</option>`;
+    return `<div class="editbox"><b>✏️ Sửa khoản</b>
+      <div class="form2"><label>Ngày<input id="ed" class="ei" type="date" value="${escapeHtml(c.date)}"></label>
+      <label>Loại<select id="ec"><optgroup label="Khoản chi">${COST_CATEGORIES.map(option).join('')}</optgroup><optgroup label="Khoản thu">${option(INCOME)}</optgroup></select></label></div>
+      <label>Số tiền (đồng) <span id="eav" class="mute"></span><input id="ea" class="ei" type="text" inputmode="numeric" autocomplete="off" value="${formatNumber(c.amt)}"></label>
+      <label>Ghi chú<input id="en" class="ei" value="${escapeHtml(c.note)}"></label>
+      <div class="row2"><button class="btn" data-act="saveRecord">Lưu thay đổi</button><button class="btn alt" data-act="cancelRecord">Hủy</button></div></div>`;
+};
+
 // Khung lịch sử nhật ký của một vụ (mặc định vụ đang nuôi), nhóm theo ngày.
 function historyCard(data, pond, cropId = pond.crop) {
     const logs = data.logs.filter(l => l.pond == pond.id && l.crop == cropId).sort(sortLog).reverse();
@@ -1588,8 +1647,10 @@ function historyCard(data, pond, cropId = pond.crop) {
         const items = logs.filter(l => l.date == d);
         const label = dayLabel(d);
         return `<div class="day"><div class="day-h"><b>${label}</b><span class="mute">${label == formatDate(d) ? '' : formatDate(d) + ' · '}${items.length} lần ghi</span></div>${items.map(l => {
+            if (editKey == 'logs:' + l.id)
+                return logEditForm(l);
             const t = LOG_TYPES[l.type] || LOG_TYPES.sick;
-            return `<div class="li ${justSaved.includes(l.id) ? 'new' : ''}"><span>${t.icon} <b>${t.name}</b> ${logValue(l)}${justSaved.includes(l.id) ? ' <span class="tag">Vừa ghi</span>' : ''}<br><span class="mute small">${l.time ? l.time : ''}${l.time && l.note ? ' · ' : ''}${escapeHtml(l.note)}</span></span><button class="btn alt sm" data-del="logs:${l.id}">Xóa</button></div>`;
+            return `<div class="li ${justSaved.includes(l.id) ? 'new' : ''}"><span>${t.icon} <b>${t.name}</b> ${logValue(l)}${justSaved.includes(l.id) ? ' <span class="tag">Vừa ghi</span>' : ''}<br><span class="mute small">${l.time ? l.time : ''}${l.time && l.note ? ' · ' : ''}${escapeHtml(l.note)}</span></span>${recordButtons('logs:' + l.id)}</div>`;
         }).join('')}</div>`;
     }).join('') : emptyBox('Chưa có nhật ký.')}
       ${dates.length > historyDays ? `<button class="btn alt sm" data-act="moreLogs">Xem thêm ngày cũ hơn (còn ${dates.length - historyDays} ngày)</button>` : ''}</div>`;
@@ -1653,15 +1714,17 @@ function renderCost() {
       ${!canAdd ? `<p class="mute" style="margin:0">Ao đang nghỉ nên chưa ghi được khoản mới. Hãy bắt đầu vụ mới, hoặc mở lại vụ vừa kết thúc trong báo cáo vụ.</p><button class="btn sm" data-go="pond">Đến trang Ao nuôi</button></div>` : `<div class="form2"><label>Ao<select id="cp">${pondOptions({ ponds: growing }, formPond)}</select></label>
       <label>Ngày<input id="cd" type="date" value="${todayString()}"></label></div>
       <label>Loại<select id="cc"><optgroup label="Khoản chi">${COST_CATEGORIES.map(c => `<option>${c}</option>`).join('')}</optgroup><optgroup label="Khoản thu"><option>${INCOME}</option></optgroup></select></label>
-      <label>Số tiền (đồng) <span id="cav" class="mute"></span><input id="ca" type="number" inputmode="numeric" min="0" placeholder="Ví dụ: 1500000"></label>
+      <label>Số tiền (đồng) <span id="cav" class="mute"></span><input id="ca" type="text" inputmode="numeric" autocomplete="off" placeholder="Ví dụ: 1.500.000"></label>
       <label>Ghi chú<input id="cn" placeholder="Mua ở đâu, bao nhiêu bao..."></label>
  <button class="btn" data-act="addCost">💾 Lưu khoản</button></div>`}
  <div class="card">
       <div class="card-h"><h2>📜 Danh sách khoản</h2><span class="mute small">${list.length} khoản</span></div>
       ${list.length ? list.slice(0, costLimit).map(c => {
+        if (editKey == 'costs:' + c.id)
+            return costEditForm(c);
         const p = data.ponds.find(x => x.id == c.pond);
         const inc = c.cat == INCOME;
-        return `<div class="li"><span><b>${escapeHtml(c.cat)}</b> · ${escapeHtml(p ? p.name : '')}${p && costScope == 'all' ? ' · ' + escapeHtml(cropOf(p, c.crop).name) : ''}<br><span class="mute small">${formatDate(c.date)} ${escapeHtml(c.note)}</span></span><span class="r"><b style="color:var(--${inc ? 'ok' : 'bad'})">${inc ? '+' : '−'}${formatNumber(c.amt)} đ</b><br><button class="btn alt sm" data-del="costs:${c.id}">Xóa</button></span></div>`;
+        return `<div class="li"><span><b>${escapeHtml(c.cat)}</b> · ${escapeHtml(p ? p.name : '')}${p && costScope == 'all' ? ' · ' + escapeHtml(cropOf(p, c.crop).name) : ''}<br><span class="mute small">${formatDate(c.date)} ${escapeHtml(c.note)}</span></span><span class="r"><b style="color:var(--${inc ? 'ok' : 'bad'})">${inc ? '+' : '−'}${formatNumber(c.amt)} đ</b>${recordButtons('costs:' + c.id)}</span></div>`;
     }).join('') : emptyBox('Chưa có khoản nào.')}
       ${list.length > costLimit ? '<button class="btn alt sm" data-act="moreCosts">Xem thêm</button>' : ''}</div>
  <div class="card">
@@ -1970,8 +2033,16 @@ const actions = {
             return;
         }
         const data = getData();
-        const fields = { name: n.slice(0, 60), sp: $('#ps').value, area: +$('#pa').value || 0, stock: $('#pd') ? $('#pd').value : '', note: $('#pt').value.trim() };
         const editing = data.ponds.find(p => p.id == editPondId);
+        // Diện tích không sửa thì giữ nguyên số cũ.
+        const input = $('#pa');
+        const area = editing && input.value == input.defaultValue ? { v: editing.area } : parseNumber(input.value);
+        if (area.error) {
+            showToast('Diện tích ' + area.error);
+            input.focus();
+            return;
+        }
+        const fields = { name: n.slice(0, 60), sp: $('#ps').value, area: area.v || 0, stock: $('#pd') ? $('#pd').value : '', note: $('#pt').value.trim() };
         const first = !data.ponds.length;
         if (editing) {
             Object.assign(editing, fields);
@@ -2183,6 +2254,56 @@ const actions = {
         showToast(out ? `Đã lưu. Lưu ý: ${t.name} ${formatValue(v)} ngoài khoảng tham khảo ${rangeText(r)}` : `Đã lưu: ${t.name}${v !== '' ? ' ' + formatValue(v) + (t.unit ? ' ' + t.unit : '') : ''}`);
         renderPage();
     },
+    // --- Sửa một nhật ký hoặc khoản chi đã ghi ---
+    editRecord(b) {
+        editKey = b.dataset.v;
+        renderPage();
+        ($('#ev') || $('#ea') || $('#en')).focus();
+    },
+    cancelRecord() {
+        editKey = '';
+        renderPage();
+    },
+    saveRecord() {
+        const [list, id] = editKey.split(':');
+        const item = getData()[list].find(x => x.id == id);
+        // Mục này có thể vừa bị xóa ở máy khác.
+        if (!item) {
+            editKey = '';
+            showToast('Mục này đã bị xóa');
+            renderPage();
+            return;
+        }
+        const changes = { date: $('#ed').value || item.date, note: $('#en').value.trim().slice(0, 300) };
+        let error = '';
+        if (list == 'costs') {
+            changes.cat = $('#ec').value;
+            changes.amt = parseMoney($('#ea').value);
+            if (!(changes.amt > 0))
+                error = moneyError($('#ea').value);
+        }
+        else {
+            changes.time = $('#eh').value;
+            const input = $('#ev');
+            if (!input)
+                error = changes.note ? '' : 'Ghi rõ nội dung vào ô Ghi chú';
+            else if (input.value != input.defaultValue) {
+                const m = parseMeasure(item.type, input.value);
+                error = m.error || (m.v === undefined ? 'Nhập giá trị' : '');
+                changes.val = String(m.v);
+            }
+        }
+        if (error) {
+            showToast(error);
+            ($('#ev') || $('#ea') || $('#en')).focus();
+            return;
+        }
+        Object.assign(item, changes);
+        editKey = '';
+        if (saveStore())
+            showToast('Đã lưu thay đổi');
+        renderPage();
+    },
     moreLogs() {
         historyDays += 7;
         renderPage();
@@ -2225,9 +2346,9 @@ const actions = {
         renderPage();
     },
     addCost() {
-        const a = +$('#ca').value;
+        const a = parseMoney($('#ca').value);
         if (!(a > 0)) {
-            showToast('Nhập số tiền');
+            showToast(moneyError($('#ca').value));
             $('#ca').focus();
             return;
         }
@@ -2336,8 +2457,9 @@ document.addEventListener('submit', e => {
 
 // Gõ số tiền thì hiện luôn dạng dễ đọc: 1500000 -> = 1.500.000 đ.
 document.addEventListener('input', e => {
-    if (e.target.id == 'ca')
-        $('#cav').textContent = +e.target.value > 0 ? '= ' + formatNumber(+e.target.value) + ' đ' : '';
+    const out = { ca: '#cav', ea: '#eav' }[e.target.id];
+    if (out)
+        $(out).textContent = parseMoney(e.target.value) > 0 ? '= ' + formatNumber(parseMoney(e.target.value)) + ' đ' : '';
 });
 
 // Nhấn Enter trong ô giá trị nhật ký thì lưu luôn.
@@ -2349,6 +2471,10 @@ document.addEventListener('keydown', e => {
     if (e.key == 'Enter' && e.target.classList.contains('qi')) {
         e.preventDefault();
         actions.addQuick();
+    }
+    if (e.key == 'Enter' && e.target.classList.contains('ei')) {
+        e.preventDefault();
+        actions.saveRecord();
     }
 });
 
@@ -2367,6 +2493,7 @@ function goTo(p) {
     currentPage = p;
     reportView = null;
     startCropPond = null;
+    editKey = '';
     if (p == 'price')
         loadPriceFeed();
     if (p == 'alert')

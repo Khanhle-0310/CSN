@@ -78,8 +78,8 @@ Lưu ý: một số dòng HTML trong các hàm `renderXxx()` còn dài vì HTML 
 | Đăng nhập, đăng ký | `html/dang-nhap.html` | Đăng ký bằng họ tên, email, mật khẩu; quên mật khẩu thì nhận thư đặt lại; đăng nhập máy nào cũng thấy dữ liệu; lần đầu bắt buộc thêm ao |
 | Trang chủ | `index.html` | Lời chào, tình trạng ghi nhật ký từng ao hôm nay, chi tháng này, lãi lỗ, cảnh báo mới, lối tắt |
 | Quản lý ao nuôi | `html/ao-nuoi.html` | Thêm, sửa, xóa ao; bắt đầu, kết thúc, mở lại vụ nuôi; báo cáo vụ (lãi lỗ, sản lượng, giá thành, FCR); ngày tuổi, số lần ghi, ghi gần nhất, chi phí của từng ao; nút ghi nhật ký nhanh |
-| Nhật ký nuôi | `html/nhat-ky.html` | Lần ghi gần nhất của từng chỉ số (so với khoảng tham khảo); ghi nhanh pH, độ mặn, nhiệt độ, oxy một lần; ghi từng mục theo ngày, giờ; gợi ý lần ghi trước; lịch sử theo ngày; biểu đồ bấm "Tải biểu đồ" mới hiện, lưu được thành ảnh PNG |
-| Quản lý chi phí | `html/chi-phi.html` | Chi, thu, lãi lỗ, giá thành mỗi ký; lọc theo ao, theo vụ đang nuôi hoặc mọi vụ; chi theo hạng mục |
+| Nhật ký nuôi | `html/nhat-ky.html` | Lần ghi gần nhất của từng chỉ số (so với khoảng tham khảo); ghi nhanh pH, độ mặn, nhiệt độ, oxy một lần; ghi từng mục theo ngày, giờ; gợi ý lần ghi trước; số vượt giới hạn thực tế (ví dụ 290°C) không lưu được; lịch sử theo ngày, sửa hoặc xóa từng lần ghi; biểu đồ bấm "Tải biểu đồ" mới hiện, lưu được thành ảnh PNG |
+| Quản lý chi phí | `html/chi-phi.html` | Thêm, sửa, xóa khoản chi, thu; lãi lỗ, giá thành mỗi ký; lọc theo ao, theo vụ đang nuôi hoặc mọi vụ; chi theo hạng mục |
 | Giá thị trường | `html/gia.html` | Giá tôm, cá, thức ăn mới nhất đọc từ `prices.json`, kèm ngày và nguồn |
 | Cẩm nang kỹ thuật | `index.html#guide` | Theo loài (thông số, giai đoạn nuôi, cho ăn, rủi ro, nguồn), việc hằng ngày, lịch theo mùa ở ĐBSCL, xử lý nhanh tình huống, ghi chú riêng |
 | Cảnh báo dịch bệnh | `index.html#alert` | Cảnh báo từ file của cán bộ, cách nhận biết bệnh, ghi bất thường vào Nhật ký |

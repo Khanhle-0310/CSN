@@ -391,6 +391,7 @@ summary:focus-visible {
   border-radius: 18px;
   padding: 14px;
   box-shadow: var(--sh);
+  container-type: inline-size;
 }
 
 .stat span {
@@ -399,8 +400,10 @@ summary:focus-visible {
   font-size: 14px;
 }
 
+/* Số và đơn vị luôn nằm trên một dòng: số càng dài (--n ký tự) thì chữ càng nhỏ lại. */
 .stat b {
-  font-size: 21px;
+  font-size: min(21px,calc(160cqi / var(--n)));
+  white-space: nowrap;
 }
 
 .stat.ok b {
@@ -517,6 +520,23 @@ textarea {
 
 .li:first-child {
   border-top: 0;
+}
+
+/* Hai nút Sửa, Xóa ở cuối mỗi dòng */
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Khung sửa hiện ngay trong danh sách */
+.editbox {
+  border: 2px solid var(--pri);
+  border-radius: 14px;
+  padding: 12px;
+  margin: 8px 0;
 }
 
 .bar {
@@ -744,6 +764,11 @@ body.locked main {
 
 .r {
   text-align: right;
+}
+
+/* Số tiền không tách khỏi chữ "đ" */
+.r b {
+  white-space: nowrap;
 }
 
 /* Banner trang chủ gọn hơn khi đã đăng nhập */
